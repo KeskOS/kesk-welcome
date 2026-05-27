@@ -1,13 +1,40 @@
 # kesk-welcome
 
-Compatibility package that installs the new keskos-welcome package
+`kesk-welcome` is a compatibility shim package that exists only to install the renamed `keskos-welcome` package.
 
-This repository contains the standalone Arch package source for `kesk-welcome`.
+## What this is
 
-## Contents
+This repository keeps the older package name alive long enough for upgrades and existing scripts to transition to `keskos-welcome` cleanly.
 
-- `PKGBUILD`
-- `files/` for packaged assets, scripts, themes, or source snapshots where needed
+## Role in KeskOS
+
+Compatibility package.
+
+## Package name
+
+```txt
+Package: kesk-welcome
+Repo: [keskos]
+Architecture: any
+```
+
+## What it installs or provides
+
+- Installs no runtime files of its own.
+- Depends on `keskos-welcome` so the current first-boot app is installed automatically.
+
+## Commands and launchers
+
+- This package does not install commands or launchers itself; use the commands provided by `keskos-welcome`.
+
+## Config, logs, and state
+
+- This package does not create config files, logs, or systemd units.
+
+## Dependencies
+
+- Runtime dependency: `keskos-welcome`.
+- Build with `makepkg -s --noconfirm`.
 
 ## Build
 
@@ -15,9 +42,15 @@ This repository contains the standalone Arch package source for `kesk-welcome`.
 makepkg -s --noconfirm
 ```
 
-## Package Metadata
+## Packaging notes
 
-- Version: `0.1.0`
-- Architectures: `any`
+- Keep this repo lightweight until older package references disappear from the ecosystem.
+- The real implementation lives in `keskos-welcome`.
 
-This repo is intended to be consumed by the KeskOS package build server and can also be built locally with standard Arch tooling.
+## Troubleshooting
+
+- If automation still asks for `kesk-welcome`, this shim package is the compatibility bridge.
+
+## Docs website export notes
+
+- Docs site usage is mainly a migration note and rename notice.
